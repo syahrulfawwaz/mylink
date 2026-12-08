@@ -1,0 +1,641 @@
+
+/* ==================================
+   OZYMANDIAS - ROYAL CLASSIC THEME
+================================== */
+
+:root {
+    --bg: #170d10;
+    --bg-light: #211316;
+    --gold: #c9a45c;
+    --gold-light: #ead49a;
+    --gold-dark: #806333;
+    --cream: #f1e5cd;
+    --muted: #a99a84;
+    --border: rgba(201,164,92,.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 15%,
+        #38201d 0%, transparent 45%),
+        linear-gradient(145deg, #170d10, #100b0c 70%);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND DETAILS */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(rgba(218,184,115,.15) .7px,
+        transparent .7px);
+    background-size: 23px 23px;
+    opacity: .22;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.background-glow {
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(160,111,49,.12);
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ORNAMENTS */
+
+.ornament {
+    position: fixed;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(201,164,92,.13);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.ornament::before,
+.ornament::after {
+    content: "";
+    position: absolute;
+    inset: 15px;
+    border: 1px solid rgba(201,164,92,.1);
+    border-radius: 50%;
+}
+
+.ornament::after {
+    inset: 30px;
+}
+
+.ornament-top {
+    top: -130px;
+    right: -100px;
+}
+
+.ornament-bottom {
+    bottom: -130px;
+    left: -100px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 100%;
+    max-width: 490px;
+    margin: auto;
+    padding: 55px 25px 35px;
+}
+
+/* PROFILE */
+
+.profile-section {
+    text-align: center;
+}
+
+.royal-emblem {
+    width: 115px;
+    height: 135px;
+    margin: 0 auto 25px;
+    filter: drop-shadow(0 0 15px rgba(201,164,92,.22));
+    animation: emblem-appear 1.2s ease both;
+}
+
+
+/* =================================
+   ROYAL VINTAGE PROFILE FRAME
+================================= */
+
+.profile-frame {
+    position: relative;
+    width: 164px;
+    height: 164px;
+    margin: 0 auto 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+
+    background:
+        linear-gradient(145deg,
+            #f2d99c,
+            #8e682e 25%,
+            #e8c77e 48%,
+            #765323 75%,
+            #e4c17c);
+
+    box-shadow:
+        0 0 0 2px #38271b,
+        0 0 0 4px #c9a45c,
+        0 0 0 7px rgba(201,164,92,.25),
+        0 10px 35px rgba(0,0,0,.55);
+}
+
+.profile-frame::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid #5c411f;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.profile-frame::after {
+    content: "";
+    position: absolute;
+    inset: -13px;
+    border: 1px solid rgba(201,164,92,.65);
+    border-radius: 50%;
+    box-shadow:
+        inset 0 0 0 3px rgba(201,164,92,.08),
+        0 0 15px rgba(201,164,92,.12);
+    pointer-events: none;
+}
+
+.frame-inner {
+    position: absolute;
+    inset: 11px;
+    border: 3px double #6f5027;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #281817;
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* FLORAL ORNAMENTS */
+
+.frame-ornament {
+    position: absolute;
+    z-index: 3;
+    color: #f0d494;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    text-shadow:
+        0 1px 3px #4b3012,
+        0 0 8px rgba(234,212,154,.5);
+    line-height: 1;
+}
+
+.top-left {
+    top: -12px;
+    left: 3px;
+    transform: rotate(-45deg);
+}
+
+.top-right {
+    top: -12px;
+    right: 3px;
+    transform: rotate(45deg) scaleX(-1);
+}
+
+.bottom-left {
+    bottom: -12px;
+    left: 3px;
+    transform: rotate(-135deg);
+}
+
+.bottom-right {
+    bottom: -12px;
+    right: 3px;
+    transform: rotate(135deg) scaleX(-1);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+    .profile-frame {
+        width: 145px;
+        height: 145px;
+    }
+}
+
+
+.eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(27px, 7vw, 38px);
+    font-weight: 600;
+    letter-spacing: 5px;
+    color: var(--gold-light);
+    text-shadow: 0 2px 15px rgba(201,164,92,.2);
+}
+
+.gold-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 180px;
+    margin: 19px auto;
+}
+
+.gold-divider span {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg,
+        transparent, var(--gold));
+}
+
+.gold-divider span:last-child {
+    transform: rotate(180deg);
+}
+
+.divider-diamond {
+    width: 7px;
+    height: 7px;
+    transform: rotate(45deg);
+    background: var(--gold);
+}
+
+.subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold);
+}
+
+.description {
+    max-width: 320px;
+    margin: 15px auto 43px;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+/* SECTION HEADING */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+}
+
+.section-heading::before,
+.section-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+/* LINK CARDS */
+
+.links-section {
+    width: 100%;
+}
+
+.links-section > a {
+    margin-bottom: 13px;
+}
+
+.link-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 78px;
+    padding: 13px 19px;
+    gap: 17px;
+    text-decoration: none;
+    color: var(--cream);
+
+    background: linear-gradient(
+        110deg,
+        rgba(255,255,255,.035),
+        rgba(201,164,92,.045)
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 3px;
+
+    transition: .35s ease;
+    overflow: hidden;
+}
+
+/* GOLD DECORATIVE EDGE */
+
+.link-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 15px;
+    bottom: 15px;
+    width: 2px;
+    background: var(--gold);
+    opacity: .7;
+}
+
+.link-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(234,212,154,.09),
+        transparent
+    );
+    transition: .6s ease;
+}
+
+.link-card:hover {
+    border-color: var(--gold);
+    background: rgba(201,164,92,.09);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 25px rgba(0,0,0,.25);
+}
+
+.link-card:hover::after {
+    left: 120%;
+}
+
+/* ICONS */
+
+.link-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(201,164,92,.4);
+    color: var(--gold-light);
+    background: rgba(201,164,92,.07);
+}
+
+.link-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* LINK TEXT */
+
+.link-content {
+    flex: 1;
+    text-align: left;
+}
+
+.link-content h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gold-light);
+    letter-spacing: .5px;
+}
+
+.link-content p {
+    margin-top: 4px;
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.link-arrow {
+    color: var(--gold);
+    font-size: 20px;
+    transition: .3s;
+}
+
+.link-card:hover .link-arrow {
+    transform: translate(3px, -3px);
+}
+
+/* FEATURED LINK */
+
+.featured {
+    border-color: rgba(218,184,115,.65);
+    background: linear-gradient(
+        110deg,
+        rgba(201,164,92,.15),
+        rgba(255,255,255,.025)
+    );
+}
+
+.featured .link-icon {
+    background: rgba(201,164,92,.15);
+    border-color: var(--gold);
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 50px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.footer-ornament {
+    color: var(--gold);
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+footer p {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 9px;
+    color: var(--gold);
+}
+
+footer > span {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+/* ANIMATION */
+
+@keyframes emblem-appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.link-card {
+    opacity: 0;
+    transform: translateY(15px);
+}
+
+.link-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+    .container {
+        padding: 40px 20px 30px;
+    }
+
+    .royal-emblem {
+        width: 100px;
+        height: 120px;
+    }
+
+    .description {
+        font-size: 18px;
+    }
+
+    .link-card {
+        min-height: 73px;
+        padding: 12px 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =================================
+   VICTORIAN ROYAL DECORATIONS
+================================= */
+
+/* ORNAMENTAL PAGE FRAME */
+
+.container {
+    position: relative;
+}
+
+.container::before,
+.container::after {
+    content: "❧";
+    position: absolute;
+    color: rgba(201,164,92,.28);
+    font-size: 38px;
+    pointer-events: none;
+}
+
+.container::before {
+    top: 22px;
+    left: 8px;
+    transform: rotate(-45deg);
+}
+
+.container::after {
+    top: 22px;
+    right: 8px;
+    transform: scaleX(-1) rotate(-45deg);
+}
+
+/* DECORATIVE LINK CORNERS */
+
+.link-card {
+    border-radius: 2px;
+    outline: 1px solid rgba(201,164,92,.08);
+    outline-offset: -5px;
+}
+
+.link-card::before {
+    width: 2px;
+}
+
+/* GOLDEN SEPARATOR */
+
+.section-heading {
+    position: relative;
+    padding: 10px 0;
+}
+
+.section-heading::before,
+.section-heading::after {
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #806333,
+        #d9bc7c,
+        #806333,
+        transparent
+    );
+}
+
+/* ROYAL BACKGROUND */
+
+body {
+    background:
+        radial-gradient(
+            ellipse at 50% 20%,
+            rgba(114,70,43,.25),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #1c1010,
+            #100b0b 55%,
+            #211311
+        );
+}
+
+/* GOLDEN TEXT DETAIL */
+
+h1 {
+    text-shadow:
+        0 1px 0 #806333,
+        0 3px 12px rgba(201,164,92,.2);
+}
+
+footer {
+    border-top: 1px solid rgba(201,164,92,.2);
+    padding-top: 20px;
+    position: relative;
+}
+
+footer::before {
+    content: "❧";
+    position: absolute;
+    top: -17px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #170d10;
+    padding: 0 12px;
+    color: #c9a45c;
+}
